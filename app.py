@@ -7,13 +7,6 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
-from transformers import (    #Model transformer
-    AutoTokenizer,
-    AutoModelForSequenceClassification,
-    DataCollatorWithPadding,
-    TrainingArguments,
-    Trainer,
-)
 
 # ==========================================
 # 1. KONFIGURASI HALAMAN & GAYA VISUAL F1
@@ -402,7 +395,7 @@ with tab1:
         st.plotly_chart(fig_scope, use_container_width=True)
 
     st.markdown("---")
-    k1, k2 = st.columns(2)
+    k1, k2, k3 = st.columns(3)
     with k1:
         st.subheader("Kata Kunci Pemicu Sentimen Positif")
         kw_pos = extract_top_keywords(df[df["sentimen"] == "Positif"]["teks"], top_n=10)
@@ -414,6 +407,16 @@ with tab1:
             st.info("Belum ada data sentimen positif pada filter saat ini.")
 
     with k2:
+        st.subheader("Kata Kunci Pemicu Sentimen Positif")
+        kw_pos = extract_top_keywords(df[df["sentimen"] == "Netral"]["teks"], top_n=10)
+        if not kw_pos.empty:
+            fig_kwp = px.bar(kw_pos, x="Frekuensi", y="Kata Kunci", orientation="h", color_discrete_sequence=["#22C55E"])
+            fig_kwp.update_layout(yaxis=dict(autorange="reversed"), margin=dict(t=10, b=10))
+            st.plotly_chart(fig_kwp, use_container_width=True)
+        else:
+            st.info("Belum ada data sentimen positif pada filter saat ini.")
+
+    with k3:
         st.subheader("Kata Kunci Pemicu Sentimen Negatif")
         kw_neg = extract_top_keywords(df[df["sentimen"] == "Negatif"]["teks"], top_n=10)
         if not kw_neg.empty:
