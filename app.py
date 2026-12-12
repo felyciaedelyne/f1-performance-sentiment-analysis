@@ -403,10 +403,10 @@ with tab1:
             st.info("Belum ada data sentimen positif pada filter saat ini.")
 
     with k2:
-        st.subheader("Kata Kunci Pemicu Sentimen Positif")
+        st.subheader("Kata Kunci Pemicu Sentimen Netral")
         kw_pos = extract_top_keywords(df[df["sentimen"] == "Netral"]["teks"], top_n=10)
         if not kw_pos.empty:
-            fig_kwp = px.bar(kw_pos, x="Frekuensi", y="Kata Kunci", orientation="h", color_discrete_sequence=["#22C55E"])
+            fig_kwp = px.bar(kw_pos, x="Frekuensi", y="Kata Kunci", orientation="h", color_discrete_sequence=["#5D6A62"])
             fig_kwp.update_layout(yaxis=dict(autorange="reversed"), margin=dict(t=10, b=10))
             st.plotly_chart(fig_kwp, use_container_width=True)
         else:
