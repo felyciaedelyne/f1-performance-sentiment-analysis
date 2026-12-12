@@ -307,16 +307,12 @@ with st.sidebar:
         default=["Positif", "Netral", "Negatif"],
     )
 
-
 df = df_full[df_full["sentimen"].isin(selected_sentiments)].copy()
-if search_keyword.strip():
-    df = df[df["teks"].str.contains(search_keyword.strip(), case=False, na=False)]
-
 
 # ==========================================
 # 7. HEADER UTAMA & TAB NAVIGASI
 # ==========================================
-st.title("🏎️ Dashboard Analisis Sentimen Formula 1")
+st.title("Dashboard Analisis Sentimen Formula 1")
 st.markdown(
     "Pemantauan opini publik secara menyeluruh terhadap **performa & sentimen per pembalap F1** "
     "serta **respons publik terhadap kebijakan FIA, regulasi teknis, dan strategi balapan**."
