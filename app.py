@@ -297,9 +297,9 @@ with st.sidebar:
     if uploaded_file is not None:
         raw_df = pd.read_csv(uploaded_file)
         data_source_label = f"File Unggahan ({uploaded_file.name})"
-    elif os.path.exists("dataset_f1_streamlit.csv"):
-        raw_df = pd.read_csv("dataset_f1_streamlit.csv")
-        data_source_label = "dataset_f1_streamlit.csv (Lokal)"
+    elif os.path.exists("dataset_f1_2025_label.csv"):
+        raw_df = pd.read_csv("dataset_f1_2025_label.csv")
+        data_source_label = "dataset_f1_2025_label.csv (Lokal)"
     else:
         raw_df = get_demo_dataset()
         data_source_label = "Dataset Demo F1 (Upload CSV untuk data penuh)"
@@ -314,7 +314,6 @@ with st.sidebar:
         default=["Positif", "Netral", "Negatif"],
     )
 
-    search_keyword = st.text_input("Cari Kata Kunci (Opsional)", placeholder="misal: rain, pit stop, penalty")
 
 df = df_full[df_full["sentimen"].isin(selected_sentiments)].copy()
 if search_keyword.strip():
