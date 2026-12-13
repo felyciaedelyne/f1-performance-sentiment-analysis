@@ -56,5 +56,5 @@ Model mengklasifikasikan data teks ke dalam tiga kategori:
 Hasil klasifikasi digunakan untuk memperoleh gambaran mengenai opini publik terhadap berbagai topik Formula 1.
 
 ## Kelompok
-- | Felycia Edelyne Irwan | [@felyciaedelyne](https://github.com/felyciaedelyne) |
+- Felycia Edelyne Irwan | [@felyciaedelyne](https://github.com/felyciaedelyne) |
 - Felicia Gracia Aliwinoto | [@felicia1507](https://github.com/felicia1507) |
