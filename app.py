@@ -212,6 +212,12 @@ def extract_top_keywords(texts, top_n=12):
         counter.update(w for w in tokens if w not in STOPWORDS_EN_ID)
     return pd.DataFrame(counter.most_common(top_n), columns=["Kata Kunci", "Frekuensi"])
 
+def get_ngrams(texts, n=2, top_n=10):
+    c = Counter()
+    for t in texts:
+        w = [x for x in re.findall(r"[a-zA-Z]{2,}", re.sub(r"http\S+|@\w+", "", str(t).lower())) if x not in STOPWORDS_EN_ID]
+        c.update(" ".join(w[i:i+n]) for i in range(len(w) - n + 1))
+    return pd.DataFrame(c.most_common(top_n), columns=["Frasa", "Frekuensi"])
 
 # ==========================================
 # 5. MODEL PREDIKSI REAL-TIME (OPSIONAL HF + FALLBACK)
@@ -410,7 +416,7 @@ with tab1:
             fig_kwp.update_layout(yaxis=dict(autorange="reversed"), margin=dict(t=10, b=10))
             st.plotly_chart(fig_kwp, use_container_width=True)
         else:
-            st.info("Belum ada data sentimen positif pada filter saat ini.")
+            st.info("Belum ada data sentimen netral pada filter saat ini.")
 
     with k3:
         st.subheader("Kata Kunci Pemicu Sentimen Negatif")
@@ -422,7 +428,27 @@ with tab1:
         else:
             st.info("Belum ada data sentimen negatif pada filter saat ini.")
 
+    st.markdown("---")
+    n_opt = st.radio("Orde N-Gram:", ["Bigram (2 Kata)", "Trigram (3 Kata)"], horizontal=True)
+    n_val = 2 if "Bigram" in n_opt else 3
 
+    for col, (sent, color) in zip(st.columns(3), SENTIMENT_COLORS.items()):
+        with col:
+            st.subheader(f"{n_opt.split()[0]} {sent}")
+            df_ng = get_ngrams(df[df["sentimen"] == sent]["teks"], n=n_val)
+            if not df_ng.empty:
+                fig = px.bar(df_ng, x="Frekuensi", y="Frasa", orientation="h", color_discrete_sequence=[color])
+                fig.update_layout(yaxis=dict(autorange="reversed"), margin=dict(t=10, b=10))
+                st.plotly_chart(fig, use_container_width=True)
+
+    st.subheader("Perbandingan Bigram Ketiga Sentimen")
+    top_bi = get_ngrams(df["teks"], n=2, top_n=12)["Frasa"].tolist()
+    if top_bi:
+        sent_maps = {s: dict(get_ngrams(df[df["sentimen"] == s]["teks"], 2, 1000).values) for s in SENTIMENT_COLORS}
+        rows = [{"Bigram": b, "Sentimen": s, "Frekuensi": sent_maps[s].get(b, 0)} for b in top_bi for s in SENTIMENT_COLORS]
+        fig_bi = px.bar(pd.DataFrame(rows), y="Bigram", x="Frekuensi", color="Sentimen", orientation="h", barmode="stack", color_discrete_map=SENTIMENT_COLORS)
+        fig_bi.update_layout(yaxis=dict(autorange="reversed"), height=420)
+        st.plotly_chart(fig_bi, use_container_width=True)
 # ==========================================
 # TAB 2: HIGHLIGHT SENTIMEN PER PEMBALAP
 # ==========================================
